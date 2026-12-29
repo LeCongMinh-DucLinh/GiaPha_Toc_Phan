@@ -603,37 +603,49 @@
     };
   }
 
-  async function saveEntry() {
-    const record = collectForm();
-    if (!record) return;
+  // --- CHỐNG SPAM & CHỐNG GHI ĐÈ (KHỚP FIREBASE RULES) ---
+  const ANTI_SPAM_COOLDOWN_MS = 30000; // 30 giây mới gửi tiếp
+  const LAST_SUBMIT_KEY = "giapha_last_submit_ts";
+  let captchaAnswer = 0;
 
-    const fbUrl = getFirebaseBaseUrl();
-    if (fbUrl) {
-      try {
-        const res = await fetch(`${fbUrl}/giapha_toc_phan/${record.id}.json`, {
-          method: "PUT",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(record)
-        });
-        if (!res.ok) throw new Error("Lỗi kết nối Firebase");
-        await loadEntries();
-        showToast("Đã lưu trực tuyến lên Firebase!");
-      } catch (err) {
-        alert("Không thể lưu lên Firebase (" + err.message + "). Kiểm tra lại URL hoặc Rules.");
-        return;
-      }
-    } else {
-      const idx = entries.findIndex(e => e.id === record.id);
-      if (idx >= 0) entries[idx] = record;
-      else entries.push(record);
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
-      updateStatusUI();
-      showToast("Đã lưu tạm vào trình duyệt!");
-    }
-
-    resetForm();
+  function generateCaptcha() {
+    const a = Math.floor(Math.random() * 8) + 2;
+    const b = Math.floor(Math.random() * 8) + 1;
+    captchaAnswer = a + b;
+    const lbl = document.getElementById("captchaLabel");
+    if (lbl) lbl.textContent = `Xác nhận chống spam: ${a} + ${b} = ?`;
+    const inp = document.getElementById("captchaInput");
+    if (inp) inp.value = "";
   }
 
+  function normalizeText(s) {
+    return String(s || "")
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function isDuplicateEntry(record, editingId) {
+    const keyNew = [
+      record.generation,
+      normalizeText(record.fullName),
+      normalizeText(record.birthDate)
+    ].join("|");
+
+    return entries.some(e => {
+      if (editingId && e.id === editingId) return false;
+      const keyOld = [
+        e.generation,
+        normalizeText(e.fullName),
+        normalizeText(e.birthDate)
+      ].join("|");
+      return keyNew === keyOld && normalizeText(record.fullName) !== "";
+    });
+  }
+
+  async function saveEntry()
   function resetForm() {
     document.getElementById("editId").value = "";
     document.getElementById("formHeading").textContent = "Phiếu Điền Gia Phả Tộc Phan";
