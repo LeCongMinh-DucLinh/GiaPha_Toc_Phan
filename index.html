@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gia Phả Tộc Phan - Chợ Đàng, Quế Sơn, Quảng Nam</title>
+  <style>
+    :root {
+      --primary: #7c1d1d;
+      --primary-dark: #581212;
+      --gold: #b48a2c;
+      --gold-light: #f3e6c1;
+      --bg: #faf5ea;
+      --card: #fffdf8;
+      --text: #2e1f14;
+      --muted: #6e5946;
+      --border: #dfd0b4;
+      --danger: #b3261e;
+      --success: #1b6b3a;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff8e7;
+      padding: 24px 16px;
+      text-align: center;
+      border-bottom: 4px solid var(--gold);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+    }
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 1.75rem;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+    header p {
+      margin: 0;
+      font-size: 0.98rem;
+      color: var(--gold-light);
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 20px auto 48px;
+      padding: 0 14px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      padding: 10px 18px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--primary-dark);
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: all 0.2s;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff8e7;
+      border-color: var(--primary);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 2px 8px rgba(74, 48, 22, 0.06);
+      margin-bottom: 18px;
+    }
+    .card h2 {
+      margin-top: 0;
+      font-size: 1.25rem;
+      color: var(--primary);
+      border-bottom: 2px solid var(--gold-light);
+      padding-bottom: 8px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .full { grid-column: 1 / -1; }
+
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 4px;
+      color: var(--primary-dark);
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid #cbb795;
+      border-radius: 7px;
+      font-size: 0.95rem;
+      background: #fff;
+      color: var(--text);
+      font-family: inherit;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(124, 29, 29, 0.12);
+    }
+
+    .section-title {
+      margin: 18px 0 10px;
+      padding: 6px 10px;
+      background: var(--gold-light);
+      border-left: 4px solid var(--gold);
+      font-weight: 700;
+      color: var(--primary-dark);
+      border-radius: 0 6px 6px 0;
+    }
+
+    .child-box {
+      border: 1px dashed #c8b08a;
+      background: #fffaf0;
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 12px;
+      position: relative;
+    }
+    .child-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .daughter-extra {
+      margin-top: 10px;
+      padding: 10px 12px;
+      background: #f9efe0;
+      border-left: 3px solid var(--primary);
+      border-radius: 6px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: 7px;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.92rem;
+      transition: opacity 0.2s;
+    }
+    .btn:hover { opacity: 0.9; }
+    .btn-primary { background: var(--primary); color: #fff8e7; }
+    .btn-gold { background: var(--gold); color: #fff; }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--primary);
+      color: var(--primary);
+    }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-sm { padding: 5px 10px; font-size: 0.82rem; }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+
+    .status-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 10px 14px;
+      background: #f4ebd8;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 14px;
+      font-size: 0.9rem;
+    }
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .badge-local { background: #e8dcc4; color: #5b4528; }
+    .badge-online { background: #d6f0df; color: #1b6b3a; }
+
+    .gen-group {
+      margin-bottom: 20px;
+    }
+    .gen-heading {
+      background: var(--primary);
+      color: #fff8e7;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .entry-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      background: #fff;
+      margin-bottom: 10px;
+    }
+    .entry-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+    }
+    .entry-meta {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .entry-children {
+      margin: 8px 0 0;
+      padding-left: 18px;
+      font-size: 0.92rem;
+    }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--primary-dark);
+      color: #fff8e7;
+      padding: 11px 16px;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      display: none;
+      z-index: 999;
+      font-size: 0.92rem;
+    }
+    .hidden { display: none !important; }
+    .note {
+      font-size: 0.86rem;
+      color: var(--muted);
+      background: #f8f1e2;
+      padding: 10px 12px;
+      border-radius: 7px;
+      border-left: 3px solid var(--gold);
+    }
+
+    @media (max-width: 680px) {
+      .grid, .grid-3 { grid-template-columns: 1fr; }
+      header h1 { font-size: 1.38rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Gia Phả Tộc Phan</h1>
+  <p>Làng Chợ Đàng, Huyện Quế Sơn, Tỉnh Quảng Nam</p>
+</header>
+
+<div class="container">
+  <div class="status-bar">
+    <div>
+      Chế độ lưu trữ:
+      <span id="storageBadge" class="badge badge-local">Lưu tạm trên trình duyệt</span>
+    </div>
+    <div id="countText">Đang có: <strong>0</strong> gia đình</div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('formTab', this)">📝 Nhập Phiếu Gia Phả</button>
+    <button class="tab-btn" onclick="switchTab('listTab', this)">📜 Danh Sách Theo Đời</button>
+    <button class="tab-btn" onclick="switchTab('configTab', this)">⚙️ Kết Nối Trực Tuyến & Sao Lưu</button>
+  </div>
+
+  <!-- TAB 1: FORM NHẬP LIỆU -->
+  <div id="formTab" class="card">
+    <h2 id="formHeading">Phiếu Điền Gia Phả Tộc Phan</h2>
+    <input type="hidden" id="editId" value="" />
+
+    <div class="grid">
+      <div>
+        <label for="generation">ĐỜI THỨ *</label>
+        <input type="number" id="generation" min="1" max="50" placeholder="Ví dụ: 5" required />
+      </div>
+      <div>
+        <label for="fullName">Họ và Tên *</label>
+        <input type="text" id="fullName" placeholder="Ví dụ: Phan Văn A" required />
+      </div>
+      <div>
+        <label for="birthDate">Sinh ngày</label>
+        <input type="text" id="birthDate" placeholder="Ngày/tháng/năm (ÂL hoặc DL)" />
+      </div>
+      <div>
+        <label for="deathDate">Mất ngày</label>
+        <input type="text" id="deathDate" placeholder="Để trống nếu còn sống" />
+      </div>
+      <div class="full">
+        <label for="burialPlace">Mộ táng</label>
+        <input type="text" id="burialPlace" placeholder="Địa điểm an táng / nghĩa trang" />
+      </div>
+    </div>
+
+    <div class="section-title">Thông tin Vợ chính (hoặc Chồng)</div>
+    <div class="grid">
+      <div class="full">
+        <label for="spouseName">Vợ chính</label>
+        <input type="text" id="spouseName" placeholder="Họ và tên vợ chính" />
+      </div>
+      <div>
+        <label for="spouseBirth">Sinh ngày</label>
+        <input type="text" id="spouseBirth" placeholder="Ngày/tháng/năm" />
+      </div>
+      <div>
+        <label for="spouseDeath">Mất ngày</label>
+        <input type="text" id="spouseDeath" placeholder="Để trống nếu còn sống" />
+      </div>
+      <div>
+        <label for="spouseBurial">Mộ táng</label>
+        <input type="text" id="spouseBurial" placeholder="Địa điểm an táng" />
+      </div>
+      <div>
+        <label for="spouseHometown">Quê quán</label>
+        <input type="text" id="spouseHometown" placeholder="Ví dụ: Quế Sơn, Quảng Nam" />
+      </div>
+    </div>
+
+    <div class="section-title">Sinh hạ (Danh sách các con)</div>
+    <p class="note" style="margin-top:0;">
+      Nếu là <strong>con gái có chồng</strong>, chọn "Con gái" và tích "Đã có chồng" để hiện thêm ô nhập tên chồng, ngày sinh, quê quán của chồng và các cháu.
+    </p>
+    <div id="childrenContainer"></div>
+
+    <button type="button" class="btn btn-outline" onclick="addChildField()">+ Thêm con</button>
+
+    <div class="actions">
+      <button type="button" class="btn btn-primary" onclick="saveEntry()">💾 Lưu Phiếu Gia Phả</button>
+      <button type="button" class="btn btn-outline" onclick="resetForm()">Làm mới phiếu</button>
+    </div>
+  </div>
+
+  <!-- TAB 2: DANH SÁCH THEO ĐỜI -->
+  <div id="listTab" class="card hidden">
+    <h2>Danh Sách Gia Phả Theo Đời</h2>
+    <div class="grid" style="margin-bottom:14px;">
+      <div>
+        <label for="filterGen">Lọc theo đời</label>
+        <select id="filterGen" onchange="renderList()">
+          <option value="">-- Tất cả các đời --</option>
+        </select>
+      </div>
+      <div>
+        <label for="searchBox">Tìm theo họ tên</label>
+        <input type="text" id="searchBox" placeholder="Gõ tên cha, mẹ, con..." oninput="renderList()" />
+      </div>
+    </div>
+    <div class="actions" style="margin:0 0 16px;">
+      <button class="btn btn-gold btn-sm" onclick="exportCSV()">📥 Xuất Excel (CSV)</button>
+      <button class="btn btn-outline btn-sm" onclick="exportJSON()">💾 Sao lưu JSON</button>
+    </div>
+    <div id="listContainer"></div>
+  </div>
+
+  <!-- TAB 3: CẤU HÌNH FIREBASE & SAO LƯU -->
+  <div id="configTab" class="card hidden">
+    <h2>Cấu Hình Lưu Trữ Trực Tuyến (Firebase Realtime Database)</h2>
+    <p class="note">
+      Mặc định trang web lưu tạm trên máy của người nhập. Để <strong>tất cả bà con trong dòng họ cùng nhập vào một nơi duy nhất</strong>, quản trị viên dán thông tin <code>databaseURL</code> của Firebase vào đây (hoặc gắn thẳng vào biến <code>DEFAULT_FIREBASE_URL</code> trong mã nguồn <code>index.html</code> trước khi đưa lên GitHub Pages).
+    </p>
+    <div class="grid" style="margin-top:12px;">
+      <div class="full">
+        <label for="fbUrl">Firebase Realtime Database URL</label>
+        <input type="text" id="fbUrl" placeholder="Ví dụ: https://giapha-toc-phan-default-rtdb.asia-southeast1.firebasedatabase.app" />
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn btn-primary" onclick="saveFirebaseUrl()">Lưu & Kết nối</button>
+      <button class="btn btn-outline" onclick="clearFirebaseUrl()">Ngắt kết nối (về lưu tạm)</button>
+    </div>
+
+    <div class="section-title" style="margin-top:24px;">Khôi phục dữ liệu từ file sao lưu (.json)</div>
+    <input type="file" id="importFile" accept=".json" onchange="importJSON(event)" />
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+  // Dán link Firebase Realtime Database của bạn vào giữa dấu ngoặc kép để mọi người mở link là tự kết nối:
+  const DEFAULT_FIREBASE_URL = "";
+
+  const STORAGE_KEY = "giapha_toc_phan_entries_v1";
+  const FB_URL_KEY = "giapha_toc_phan_fb_url";
+
+  let entries = [];
+  let childCounter = 0;
+
+  function getFirebaseBaseUrl() {
+    const saved = localStorage.getItem(FB_URL_KEY) || DEFAULT_FIREBASE_URL;
+    return saved ? saved.trim().replace(/\/+$/, "") : "";
+  }
+
+  function showToast(msg) {
+    const el = document.getElementById("toast");
+    el.textContent = msg;
+    el.style.display = "block";
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(() => { el.style.display = "none"; }, 3000);
+  }
+
+  function switchTab(tabId, btn) {
+    ["formTab", "listTab", "configTab"].forEach(id => {
+      document.getElementById(id).classList.toggle("hidden", id !== tabId);
+    });
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    if (tabId === "listTab") renderList();
+  }
+
+  function updateStatusUI() {
+    const badge = document.getElementById("storageBadge");
+    const fbUrl = getFirebaseBaseUrl();
+    if (fbUrl) {
+      badge.textContent = "Đang đồng bộ trực tuyến (Firebase)";
+      badge.className = "badge badge-online";
+    } else {
+      badge.textContent = "Lưu tạm trên trình duyệt";
+      badge.className = "badge badge-local";
+    }
+    document.getElementById("countText").innerHTML = `Đang có: <strong>${entries.length}</strong> gia đình`;
+  }
+
+  function addChildField(data = {}) {
+    childCounter++;
+    const idx = childCounter;
+    const container = document.getElementById("childrenContainer");
+    const div = document.createElement("div");
+    div.className = "child-box";
+    div.dataset.idx = idx;
+
+    const gender = data.gender || "Nam";
+    const married = data.married ? true : false;
+
+    div.innerHTML = `
+      <div class="child-header">
+        <span>Con thứ <span class="child-order"></span></span>
+        <button type="button" class="btn btn-danger btn-sm" onclick="removeChildField(this)">Xóa</button>
+      </div>
+      <div class="grid-3">
+        <div>
+          <label>Họ và tên con</label>
+          <input type="text" class="c-name" value="${escapeHtml(data.name || "")}" placeholder="Họ và tên" />
+        </div>
+        <div>
+          <label>Sinh năm / Ngày sinh</label>
+          <input type="text" class="c-birth" value="${escapeHtml(data.birth || "")}" placeholder="Ví dụ: 1990" />
+        </div>
+        <div>
+          <label>Giới tính</label>
+          <select class="c-gender" onchange="toggleDaughterExtra(this)">
+            <option value="Nam" ${gender === "Nam" ? "selected" : ""}>Con trai</option>
+            <option value="Nữ" ${gender === "Nữ" ? "selected" : ""}>Con gái</option>
+          </select>
+        </div>
+      </div>
+      <div class="daughter-wrap ${gender === "Nữ" ? "" : "hidden"}" style="margin-top:8px;">
+        <label style="display:inline-flex;align-items:center;gap:6px;font-weight:600;cursor:pointer;">
+          <input type="checkbox" class="c-married" style="width:auto;" ${married ? "checked" : ""} onchange="toggleDaughterExtra(this)" />
+          Đã có chồng (ghi thêm thông tin chồng và các cháu)
+        </label>
+        <div class="daughter-extra ${gender === "Nữ" && married ? "" : "hidden"}">
+          <div class="grid-3">
+            <div>
+              <label>Tên chồng</label>
+              <input type="text" class="c-husband" value="${escapeHtml(data.husbandName || "")}" placeholder="Họ và tên chồng" />
+            </div>
+            <div>
+              <label>Ngày tháng năm sinh chồng</label>
+              <input type="text" class="c-husband-birth" value="${escapeHtml(data.husbandBirth || "")}" placeholder="Ngày/tháng/năm" />
+            </div>
+            <div>
+              <label>Quê quán chồng</label>
+              <input type="text" class="c-husband-home" value="${escapeHtml(data.husbandHome || "")}" placeholder="Xã, Huyện, Tỉnh" />
+            </div>
+          </div>
+          <div style="margin-top:8px;">
+            <label>Các con của con gái (ghi rõ họ tên, ngày tháng năm sinh)</label>
+            <textarea class="c-grandchildren" rows="2" placeholder="Ví dụ: 1- Nguyễn Văn B (12/05/2015)&#10;2- Nguyễn Thị C (20/08/2018)">${escapeHtml(data.grandchildren || "")}</textarea>
+          </div>
+        </div>
+      </div>
+    `;
+    container.appendChild(div);
+    renumberChildren();
+  }
+
+  function removeChildField(btn) {
+    btn.closest(".child-box").remove();
+    renumberChildren();
+  }
+
+  function renumberChildren() {
+    document.querySelectorAll("#childrenContainer .child-box").forEach((box, i) => {
+      box.querySelector(".child-order").textContent = i + 1;
+    });
+  }
+
+  function toggleDaughterExtra(el) {
+    const box = el.closest(".child-box");
+    const isFemale = box.querySelector(".c-gender").value === "Nữ";
+    const married = box.querySelector(".c-married").checked;
+    box.querySelector(".daughter-wrap").classList.toggle("hidden", !isFemale);
+    box.querySelector(".daughter-extra").classList.toggle("hidden", !(isFemale && married));
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function collectForm() {
+    const generation = parseInt(document.getElementById("generation").value, 10);
+    const fullName = document.getElementById("fullName").value.trim();
+    if (!generation || generation < 1) {
+      alert("Vui lòng nhập ĐỜI THỨ hợp lệ.");
+      return null;
+    }
+    if (!fullName) {
+      alert("Vui lòng nhập Họ và Tên.");
+      return null;
+    }
+
+    const children = [];
+    document.querySelectorAll("#childrenContainer .child-box").forEach(box => {
+      const name = box.querySelector(".c-name").value.trim();
+      const birth = box.querySelector(".c-birth").value.trim();
+      const gender = box.querySelector(".c-gender").value;
+      const married = gender === "Nữ" && box.querySelector(".c-married").checked;
+      if (name || birth) {
+        children.push({
+          name,
+          birth,
+          gender,
+          married,
+          husbandName: married ? box.querySelector(".c-husband").value.trim() : "",
+          husbandBirth: married ? box.querySelector(".c-husband-birth").value.trim() : "",
+          husbandHome: married ? box.querySelector(".c-husband-home").value.trim() : "",
+          grandchildren: married ? box.querySelector(".c-grandchildren").value.trim() : ""
+        });
+      }
+    });
+
+    const editId = document.getElementById("editId").value;
+    return {
+      id: editId || ("gp_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7)),
+      generation,
+      fullName,
+      birthDate: document.getElementById("birthDate").value.trim(),
+      deathDate: document.getElementById("deathDate").value.trim(),
+      burialPlace: document.getElementById("burialPlace").value.trim(),
+      spouseName: document.getElementById("spouseName").value.trim(),
+      spouseBirth: document.getElementById("spouseBirth").value.trim(),
+      spouseDeath: document.getElementById("spouseDeath").value.trim(),
+      spouseBurial: document.getElementById("spouseBurial").value.trim(),
+      spouseHometown: document.getElementById("spouseHometown").value.trim(),
+      children,
+      updatedAt: new Date().toISOString()
+    };
+  }
+
+  async function saveEntry() {
+    const record = collectForm();
+    if (!record) return;
+
+    const fbUrl = getFirebaseBaseUrl();
+    if (fbUrl) {
+      try {
+        const res = await fetch(`${fbUrl}/giapha_toc_phan/${record.id}.json`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(record)
+        });
+        if (!res.ok) throw new Error("Lỗi kết nối Firebase");
+        await loadEntries();
+        showToast("Đã lưu trực tuyến lên Firebase!");
+      } catch (err) {
+        alert("Không thể lưu lên Firebase (" + err.message + "). Kiểm tra lại URL hoặc Rules.");
+        return;
+      }
+    } else {
+      const idx = entries.findIndex(e => e.id === record.id);
+      if (idx >= 0) entries[idx] = record;
+      else entries.push(record);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+      updateStatusUI();
+      showToast("Đã lưu tạm vào trình duyệt!");
+    }
+
+    resetForm();
+  }
+
+  function resetForm() {
+    document.getElementById("editId").value = "";
+    document.getElementById("formHeading").textContent = "Phiếu Điền Gia Phả Tộc Phan";
+    ["generation", "fullName", "birthDate", "deathDate", "burialPlace",
+     "spouseName", "spouseBirth", "spouseDeath", "spouseBurial", "spouseHometown"].forEach(id => {
+      document.getElementById(id).value = "";
+    });
+    document.getElementById("childrenContainer").innerHTML = "";
+    addChildField();
+    addChildField();
+  }
+
+  function editEntry(id) {
+    const item = entries.find(e => e.id === id);
+    if (!item) return;
+    document.getElementById("editId").value = item.id;
+    document.getElementById("formHeading").textContent = `Sửa Phiếu: Đời thứ ${item.generation} - ${item.fullName}`;
+    document.getElementById("generation").value = item.generation || "";
+    document.getElementById("fullName").value = item.fullName || "";
+    document.getElementById("birthDate").value = item.birthDate || "";
+    document.getElementById("deathDate").value = item.deathDate || "";
+    document.getElementById("burialPlace").value = item.burialPlace || "";
+    document.getElementById("spouseName").value = item.spouseName || "";
+    document.getElementById("spouseBirth").value = item.spouseBirth || "";
+    document.getElementById("spouseDeath").value = item.spouseDeath || "";
+    document.getElementById("spouseBurial").value = item.spouseBurial || "";
+    document.getElementById("spouseHometown").value = item.spouseHometown || "";
+
+    document.getElementById("childrenContainer").innerHTML = "";
+    if (item.children && item.children.length > 0) {
+      item.children.forEach(c => addChildField(c));
+    } else {
+      addChildField();
+      addChildField();
+    }
+
+    switchTab("formTab", document.querySelector(".tab-btn"));
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  async function deleteEntry(id) {
+    if (!confirm("Bạn có chắc muốn xóa phiếu gia phả này?")) return;
+    const fbUrl = getFirebaseBaseUrl();
+    if (fbUrl) {
+      try {
+        const res = await fetch(`${fbUrl}/giapha_toc_phan/${id}.json`, { method: "DELETE" });
+        if (!res.ok) throw new Error("Lỗi xóa trên Firebase");
+        await loadEntries();
+        showToast("Đã xóa trên Firebase.");
+      } catch (err) {
+        alert("Không thể xóa: " + err.message);
+      }
+    } else {
+      entries = entries.filter(e => e.id !== id);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+      updateStatusUI();
+      renderList();
+      showToast("Đã xóa phiếu.");
+    }
+  }
+
+  async function loadEntries() {
+    const fbUrl = getFirebaseBaseUrl();
+    if (fbUrl) {
+      try {
+        const res = await fetch(`${fbUrl}/giapha_toc_phan.json`);
+        if (!res.ok) throw new Error("Không tải được dữ liệu Firebase");
+        const data = await res.json();
+        entries = data ? Object.values(data) : [];
+      } catch (err) {
+        console.error(err);
+        showToast("Không tải được dữ liệu trực tuyến, tạm đọc bản cục bộ.");
+        entries = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      }
+    } else {
+      entries = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    }
+    updateStatusUI();
+    renderList();
+  }
+
+  function renderList() {
+    const container = document.getElementById("listContainer");
+    const filterGenSelect = document.getElementById("filterGen");
+    const currentGen = filterGenSelect.value;
+    const query = document.getElementById("searchBox").value.trim().toLowerCase();
+
+    const gens = [...new Set(entries.map(e => e.generation))].sort((a, b) => a - b);
+    filterGenSelect.innerHTML = `<option value="">-- Tất cả các đời --</option>` +
+      gens.map(g => `<option value="${g}" ${String(g) === currentGen ? "selected" : ""}>Đời thứ ${g}</option>`).join("");
+
+    const filtered = entries.filter(e => {
+      if (currentGen && String(e.generation) !== currentGen) return false;
+      if (query) {
+        const hay = [
+          e.fullName, e.spouseName, e.spouseHometown,
+          ...(e.children || []).map(c => `${c.name} ${c.husbandName} ${c.grandchildren}`)
+        ].join(" ").toLowerCase();
+        if (!hay.includes(query)) return false;
+      }
+      return true;
+    }).sort((a, b) => a.generation - b.generation || a.fullName.localeCompare(b.fullName, "vi"));
+
+    if (filtered.length === 0) {
+      container.innerHTML = `<p class="note">Chưa có dữ liệu gia phả phù hợp.</p>`;
+      return;
+    }
+
+    const grouped = {};
+    filtered.forEach(e => {
+      if (!grouped[e.generation]) grouped[e.generation] = [];
+      grouped[e.generation].push(e);
+    });
+
+    container.innerHTML = Object.keys(grouped).sort((a, b) => a - b).map(gen => {
+      const itemsHtml = grouped[gen].map(e => {
+        const childrenHtml = (e.children || []).length
+          ? `<ol class="entry-children">` + e.children.map(c => {
+              let line = `<strong>${escapeHtml(c.name || "(Chưa rõ tên)")}</strong>`;
+              if (c.birth) line += ` – Sinh: ${escapeHtml(c.birth)}`;
+              if (c.gender === "Nữ" && c.married) {
+                line += `<br/><span style="color:#6e5946;font-size:0.88rem;">Chồng: ${escapeHtml(c.husbandName || "...")}`
+                  + (c.husbandBirth ? ` (${escapeHtml(c.husbandBirth)})` : "")
+                  + (c.husbandHome ? ` – Quê: ${escapeHtml(c.husbandHome)}` : "")
+                  + (c.grandchildren ? `<br/>Các cháu: ${escapeHtml(c.grandchildren).replace(/\n/g, "; ")}` : "")
+                  + `</span>`;
+              }
+              return `<li>${line}</li>`;
+            }).join("") + `</ol>`
+          : `<div class="entry-meta">Sinh hạ: (Chưa cập nhật)</div>`;
+
+        return `
+          <div class="entry-card">
+            <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+              <div class="entry-title">${escapeHtml(e.fullName)}</div>
+              <div>
+                <button class="btn btn-outline btn-sm" onclick="editEntry('${e.id}')">Sửa</button>
+                <button class="btn btn-danger btn-sm" onclick="deleteEntry('${e.id}')">Xóa</button>
+              </div>
+            </div>
+            <div class="entry-meta">
+              Sinh: ${escapeHtml(e.birthDate || "—")} |
+              Mất: ${escapeHtml(e.deathDate || "—")} |
+              Mộ táng: ${escapeHtml(e.burialPlace || "—")}
+            </div>
+            ${e.spouseName ? `
+            <div class="entry-meta">
+              <strong>Vợ chính:</strong> ${escapeHtml(e.spouseName)}
+              (Sinh: ${escapeHtml(e.spouseBirth || "—")}, Mất: ${escapeHtml(e.spouseDeath || "—")},
+              Mộ: ${escapeHtml(e.spouseBurial || "—")}, Quê: ${escapeHtml(e.spouseHometown || "—")})
+            </div>` : ""}
+            <div style="margin-top:6px;font-weight:600;color:#581212;font-size:0.9rem;">Sinh hạ:</div>
+            ${childrenHtml}
+          </div>
+        `;
+      }).join("");
+
+      return `
+        <div class="gen-group">
+          <div class="gen-heading">
+            <span>ĐỜI THỨ ${gen}</span>
+            <span>${grouped[gen].length} gia đình</span>
+          </div>
+          ${itemsHtml}
+        </div>
+      `;
+    }).join("");
+  }
+
+  function exportCSV() {
+    if (entries.length === 0) return alert("Chưa có dữ liệu để xuất.");
+    const headers = [
+      "Đời thứ", "Họ và tên", "Sinh ngày", "Mất ngày", "Mộ táng",
+      "Vợ chính", "Sinh ngày vợ", "Mất ngày vợ", "Mộ táng vợ", "Quê quán vợ", "Sinh hạ (chi tiết)"
+    ];
+    const rows = entries
+      .slice()
+      .sort((a, b) => a.generation - b.generation)
+      .map(e => {
+        const childrenStr = (e.children || []).map((c, i) => {
+          let s = `${i + 1}- ${c.name} (${c.birth})`;
+          if (c.gender === "Nữ" && c.married) {
+            s += ` [Chồng: ${c.husbandName}, Sinh: ${c.husbandBirth}, Quê: ${c.husbandHome}, Con: ${c.grandchildren.replace(/\n/g, "; ")}]`;
+          }
+          return s;
+        }).join(" | ");
+        return [
+          e.generation, e.fullName, e.birthDate, e.deathDate, e.burialPlace,
+          e.spouseName, e.spouseBirth, e.spouseDeath, e.spouseBurial, e.spouseHometown, childrenStr
+        ].map(v => `"${String(v || "").replace(/"/g, '""')}"`).join(",");
+      });
+
+    const csv = "\uFEFF" + [headers.join(","), ...rows].join("\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "GiaPha_TocPhan_ChoDang.csv";
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function exportJSON() {
+    const blob = new Blob([JSON.stringify(entries, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "GiaPha_TocPhan_Backup.json";
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  async function importJSON(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    try {
+      const text = await file.text();
+      const data = JSON.parse(text);
+      if (!Array.isArray(data)) throw new Error("File JSON không đúng định dạng danh sách.");
+      const fbUrl = getFirebaseBaseUrl();
+      if (fbUrl) {
+        for (const item of data) {
+          if (!item.id) item.id = "gp_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7);
+          await fetch(`${fbUrl}/giapha_toc_phan/${item.id}.json`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(item)
+          });
+        }
+        await loadEntries();
+      } else {
+        entries = data;
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+        updateStatusUI();
+        renderList();
+      }
+      showToast(`Đã khôi phục ${data.length} gia đình.`);
+    } catch (err) {
+      alert("Lỗi đọc file: " + err.message);
+    }
+    event.target.value = "";
+  }
+
+  function saveFirebaseUrl() {
+    const val = document.getElementById("fbUrl").value.trim().replace(/\/+$/, "");
+    if (!val) return alert("Vui lòng nhập URL Firebase Realtime Database.");
+    localStorage.setItem(FB_URL_KEY, val);
+    loadEntries();
+    showToast("Đã lưu cấu hình Firebase.");
+  }
+
+  function clearFirebaseUrl() {
+    localStorage.removeItem(FB_URL_KEY);
+    document.getElementById("fbUrl").value = "";
+    loadEntries();
+    showToast("Đã chuyển về lưu tạm trên trình duyệt.");
+  }
+
+  // Khởi tạo
+  document.getElementById("fbUrl").value = getFirebaseBaseUrl();
+  resetForm();
+  loadEntries();
+</script>
+</body>
+</html>
