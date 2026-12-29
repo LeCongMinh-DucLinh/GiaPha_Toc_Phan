@@ -1,3 +1,810 @@
+
+Gemini
+Cuộc trò chuyện mới
+Thư viện
+Đã lên lịch
+Tuỳ chỉnh
+
+Hiện thêm
+Sổ ghi chú mới
+Giáo Dục Địa Phương Lâm Đồng Lớp 6
+Untitled notebook
+Untitled notebook
+Tất cả sổ ghi chú
+Xây Dựng Gia Phả
+Khả năng quan sát của ISR
+Nguyễn Trung Cang
+Tỉ lệ đặt cọc mua nhà đất
+Nốt Ruồi Cổ Tay
+Ý nghĩa ngón giữa
+Phối khí bản nhạc
+Tạo file Word
+Gợi ý lời chúc Giáng sinh
+Phụ gia xăng ô tô
+Tiểu sử Phạm Khánh Phong Lan
+Giải mã từ NETER
+Nhận định giá vàng
+Đơn xin nhập ngũ
+Chủ tịch Sun Group
+Hiệu lực Thông tư 49
+Tạo file Word PCCC
+Vẽ sơ đồ nhà
+Đăng kiểm Định Quán
+Cập nhật giá xăng (17/12/2026)
+Khắc phục lỗi E10
+Tìm hiểu về EQ
+Việt Nam dự G20
+Tạo Sheet Tổng Hợp Kinh Phí
+Hoàn thiện hồ sơ HS khuyết tật
+Lỗi WINWORD.EXE
+Khắc phục lỗi mở tệp
+Lỗi mở PowerPoint
+Thuế nhà đất nông thôn
+Giáo án Giao tiếp phù hợp
+Lướt web an toàn
+Liều Dùng Advil
+Trò chuyện với Gemini
+Tôi muốn lập trang web trên nền tảng Github.io để cập nhật gia phả của dòng họ. Bất cứ ai trong dòng họ có đường link sẽ mở được form nhập liệu cho gia đình mình vào đúng ĐỜI THỨ MẤY của mình. File gửi kèm là mẫu form nhập. Gia phả muốn lập là gia phả tộc Phan ở Chợ Đàng, Quế Sơn, Quảng Nam
+
+Tôi sẽ xây dựng ứng dụng web đơn trang (Single-Page HTML/CSS/JS) cho Gia Phả Tộc Phan - Chợ Đàng, Quế Sơn, Quảng Nam, sẵn sàng triển khai trên GitHub Pages (github.io) với giao diện truyền thống trang trọng (đỏ đô, nâu gỗ trầm, vàng đồng trên nền giấy dó kem nhẹ).
+
+Ứng dụng tuân thủ đúng mẫu phiếu nhập liệu (Phieu dien cho GIA PHA.docx), tích hợp sẵn chế độ lưu tạm trên trình duyệt để xem trước và có khu vực cấu hình sẵn sàng để dán thông tin kết nối trực tuyến khi bạn muốn dùng chung cho cả dòng họ.
+
+Gia Phả Tộc Phan - Chợ Đàng, Quế Sơn, Quảng Nam
+
+
+
+Trang web Gia Phả Tộc Phan - Chợ Đàng, Quế Sơn, Quảng Nam đã được tạo hoàn chỉnh trong một file index.html duy nhất. Bạn có thể bấm nút Preview ở góc editor để dùng thử ngay phiếu nhập liệu, thêm/xóa con cái (mặc định có sẵn 2 mục 1- và 2-, mở rộng thông tin chồng/cháu khi chọn Con gái → Đã có chồng), xem danh sách theo đời, và xuất file Excel (.csv tiếng Việt) hoặc sao lưu .json.
+
+Nếu bạn muốn, tôi có thể hướng dẫn chi tiết từng bước đưa file này lên GitHub Pages và bật lưu trữ trực tuyến để cả dòng họ cùng nhập dữ liệu vào một nơi duy nhất.
+
+Rất tuyệt vời, hãy giúp tôi đưa trang file lên GitHub Pages và bật lưu trữ trực tuyến để cả dòng họ cùng nhập dữ liệu vào một nơi duy nhất
+
+Để đưa trang Gia Phả Tộc Phan - Chợ Đàng, Quế Sơn, Quảng Nam lên github.io và bật lưu trữ trực tuyến dùng chung cho cả dòng họ, cách gọn, miễn phí và ổn định nhất là kết hợp GitHub Pages (lưu giao diện) + Firebase Realtime Database hoặc Firestore (lưu dữ liệu chung theo thời gian thực).
+
+Phần 1: Đưa file index.html lên GitHub Pages
+Đăng nhập github.com, bấm New repository (ví dụ đặt tên giapha-toc-phan), chọn Public và tick Add a README file.
+
+Vào Add file → Upload files, tải file index.html lên rồi bấm Commit changes.
+
+Vào Settings → Pages:
+
+Source: chọn Deploy from a branch.
+
+Branch: chọn main, thư mục / (root), bấm Save.
+
+Chờ khoảng 1–2 phút, trang sẽ chạy tại địa chỉ:
+https://<ten-tai-khoan-github>.github.io/giapha-toc-phan/
+
+Mẹo nhỏ: Nếu bạn muốn tên hiển thị trên GitHub và giao diện đồng bộ theo tên Lê Công Minh, hãy kiểm tra lại mục Profile trên GitHub trước khi chia sẻ link cho bà con.
+
+Phần 2: Bật lưu trữ trực tuyến chung cho cả dòng họ (Firebase)
+Bước 1: Tạo dự án và cơ sở dữ liệu
+Truy cập console.firebase.google.com, bấm Create a project (ví dụ giapha-cho-dang).
+
+Vào Build → Realtime Database → Create Database (hoặc Firestore Database nếu bạn thích mô hình tài liệu/truy vấn theo đời).
+
+Ở bước Security rules, tạm chọn chế độ kiểm thử trong giai đoạn đầu rồi siết lại quy tắc ngay khi ổn định.
+
+Vào Project settings (biểu tượng bánh răng) → Your apps → Web (</>) để lấy firebaseConfig (apiKey, authDomain, databaseURL, projectId, appId).
+
+Bước 2: Gắn vào index.html và bật đồng bộ
+Nạp SDK của Firebase (bản compat hoặc module) trong index.html, khởi tạo bằng firebaseConfig của bạn.
+
+Trỏ thao tác Lưu phiếu sang ghi vào nhánh chung (ví dụ giapha_cho_dang/entries), đồng thời lắng nghe thay đổi (onValue hoặc onSnapshot) để tab Danh sách theo đời tự cập nhật khi có người khác trong họ vừa gửi.
+
+Giữ nút Xuất CSV / Sao lưu JSON như bản sao lưu định kỳ của ban liên lạc dòng họ (tránh phụ thuộc 100% vào một tài khoản đám mây).
+
+Bước 3: Chống spam / nhập nhầm khi gửi link rộng rãi
+Vì link github.io ai mở cũng thấy form, nên thêm mã xác nhận của dòng họ (hoặc đăng nhập ẩn danh/email cho thành viên ban chép gia phả) trước khi cho phép sửa/xóa bản ghi.
+
+Bật kiểm tra trùng theo (Đời thứ + Họ tên + Năm sinh) và gắn submittedAt, deviceNote để dễ đối chiếu khi rà soát.
+
+Phần 3: Kiểm tra sau khi xuất bản
+Mở link trên cả máy tính và điện thoại (4G/Wi-Fi khác mạng), nhập thử 1 bản ghi ở Đời thứ... có mục con gái đã có chồng.
+
+Tải lại trang để xác nhận dữ liệu vẫn còn, sau đó xóa bản ghi thử nghiệm.
+
+Gửi kèm link ngắn gọn vài dòng hướng dẫn (cách chọn đúng đời, cách ghi ngày âm/dương lịch nếu có, và lưu ý không xóa nhầm dữ liệu người khác).
+
+Bạn muốn tôi viết luôn đoạn mã tích hợp Firebase Realtime Database (kèm quy tắc bảo mật cơ bản và chống ghi đè) để dán thẳng vào index.html không?
+
+Rất chuẩn rồi ạ, màn hình của bạn đang ở đúng bước tạo kho lưu trữ ([github.com/new](https://github.com/new)) với tài khoản LeCongMinh-DucLinh và tên GiaSha_Toc_Phan (đang báo khả dụng).   
+image_80eca7.png
+
+Bạn làm tiếp các bước sau nhé:
+
+Bật Add README (gạt nút từ Off sang On) để nhánh main được khởi tạo sẵn, tiện cho việc tải file và cấu hình Pages.
+
+Description (tùy chọn): ghi ngắn gọn Gia phả tộc Phan - Chợ Đàng, Quế Sơn, Quảng Nam.
+
+Giữ nguyên Public (bắt buộc nếu dùng GitHub Pages miễn phí) và bấm nút xanh Create repository.
+
+Ở màn hình tiếp theo, bấm uploading an existing file (hoặc Add file → Upload files), kéo thả file index.html vào rồi bấm Commit changes.
+
+Vào Settings → Pages:
+
+Branch: chọn main, thư mục / (root) → Save.
+
+Đợi 1–2 phút, địa chỉ trang sẽ là:
+
+[https://lecongminh-duclinh.github.io/GiaPha_Toc_Phan/](https://lecongminh-duclinh.github.io/GiaPha_Toc_Phan/)
+
+(Lưu ý: URL GitHub Pages thường chuẩn hóa chữ thường, nên bạn mở đúng link hiển thị ở mục Pages để tránh 404.)
+
+Mẹo nhỏ: Nếu muốn tên repo gọn và ít gặp lỗi đường dẫn trên mọi trình duyệt, bạn có thể giữ nguyên GiaPha_Toc_Phan cũng được, hoặc đổi sang chữ thường có gạch nối như giapha-toc-phan trước khi bấm tạo.
+
+Tạo xong repo và tải index.html lên, bạn báo tôi nhé — tôi sẽ gửi bản index.html đã gắn sẵn Firebase Realtime Database (kèm mã xác nhận nhẹ để hạn chế sửa/xóa nhầm) để bạn dán/ghi đè là chạy chung cho cả dòng họ.
+
+Tôi chưa có file index.html
+
+File index.html của bạn đã sẵn sàng:
+
+Biểu tượng HTML
+index
+ HTML 
+Bạn tải file này về máy rồi làm tiếp theo các bước sau:
+
+Đưa lên GitHub: Trong kho GiaPha_Toc_Phan vừa tạo, bấm Add file → Upload files, kéo thả file index.html vào rồi bấm Commit changes.
+
+Bật GitHub Pages: Vào Settings → Pages → ở mục Branch chọn main, thư mục / (root) → bấm Save. Đợi 1–2 phút sẽ có đường link hoạt động.
+
+Bật lưu trữ trực tuyến chung (Firebase Realtime Database): Khi bạn tạo xong Realtime Database trên console.firebase.google.com, copy đường dẫn databaseURL (dạng [https://...-rtdb.asia-southeast1.firebasedatabase.app](https://...-rtdb.asia-southeast1.firebasedatabase.app)) rồi:
+
+Dán tạm vào tab ⚙️ Kết Nối Trực Tuyến & Sao Lưu ngay trên trang web để dùng thử, hoặc
+
+Gửi đường dẫn đó cho tôi để tôi điền sẵn vào biến DEFAULT_FIREBASE_URL trong file index.html — như vậy mọi người trong dòng họ chỉ cần mở link là tự động lưu chung vào một nơi mà không cần tự cấu hình.
+
+Hướng dẫn tôi hoàn thành trên Firebase
+
+Bạn đã tạo xong dự án GiaPha-tocphan trên Firebase (gói Spark miễn phí). Để bật lưu trữ trực tuyến chung cho file index.html đã làm ở bước trước, bạn làm tiếp 3 bước ngắn gọn sau:   
+image_806cc7.jpg
+
+Bước 1: Tạo Realtime Database & lấy URL
+Ở menu bên trái Firebase, bấm Databases & Storage.   
+image_806cc7.jpg
+
+Chọn Realtime Database → bấm Create Database.
+
+Chọn khu vực gần Việt Nam (ví dụ Singapore / asia-southeast1), bấm Next.
+
+Ở mục Security rules, chọn Start in test mode (để chạy thử ban đầu) → bấm Enable.
+
+Sau khi tạo xong, copy dòng URL hiển thị ở đầu trang database (dạng [https://giapha-tocphan-default-rtdb.asia-southeast1.firebasedatabase.app](https://giapha-tocphan-default-rtdb.asia-southeast1.firebasedatabase.app)).
+
+Bước 2: Gắn URL vào index.html trên GitHub
+Quay lại tab Gia Phả Tộc Phan (repo GiaPha_Toc_Phan trên GitHub).   
+image_80eca7.png
++ 1
+
+Mở file index.html → bấm biểu tượng bút chì (Edit this file).
+
+Tìm dòng:
+
+JavaScript
+const DEFAULT_FIREBASE_URL = "";
+Dán URL vừa copy vào giữa dấu ngoặc kép, ví dụ:
+
+JavaScript
+const DEFAULT_FIREBASE_URL = "https://giapha-tocphan-default-rtdb.asia-southeast1.firebasedatabase.app";
+Bấm Commit changes. Từ lúc này, bất kỳ ai mở link github.io đều tự kết nối và lưu chung vào một nơi.
+
+Bước 3: Kiểm tra & siết quyền sau khi ổn định
+Mở link GitHub Pages, kiểm tra thanh trạng thái phía trên chuyển sang Đang đồng bộ trực tuyến (Firebase).   
+index.html
+
+Nhập thử 1 phiếu ở một đời bất kỳ, tải lại trang để xác nhận dữ liệu tồn tại, rồi xóa phiếu thử.
+
+Lưu ý: chế độ test mode thường có hạn dùng thử, nên khi nhập chính thức bạn vào Realtime Database → Rules đặt lại quy tắc đọc/ghi phù hợp và nhớ xuất Sao lưu JSON định kỳ.   
+index.html
+
+Nếu muốn tôi chỉ luôn cách bật Rules cho nhánh giapha_toc_phan (hoặc tạo bản index.html đã dán sẵn URL của bạn), bạn gửi URL lên đây là được.
+
+Trang đã hoàn thiện và khá ổn. Hãy giúp tôi viết luôn đoạn mã tích hợp Firebase Realtime Database (kèm quy tắc bảo mật cơ bản và chống ghi đè) để dán thẳng vào index.html. Ý là tôi muốn chống Spam khi gửi link rộng rãi
+
+Vì trang chạy trên GitHub Pages (mã nguồn phía trình duyệt ai cũng xem được), không thể giấu "mật khẩu bí mật" tuyệt đối trong file index.html. Cách thực tế và hiệu quả nhất để chống spam & chống ghi đè nhầm khi gửi link rộng rãi là kết hợp 3 lớp:
+
+Firebase Rules (tầng máy chủ): bắt buộc đúng cấu trúc dữ liệu, giới hạn độ dài, chặn ghi đè bản ghi đã tồn tại (chỉ cho tạo mới khi !data.exists()), và khóa xóa công khai (chỉ cho xóa/sửa khi đã bật Firebase Auth cho ban liên lạc, hoặc quản lý trực tiếp trên Console).
+
+Chống ghi đè ở bản ghi (recordVersion / editLock): bản ghi mới dùng POST (hoặc PUT có kiểm tra trùng), khi sửa phải có mã xác nhận của ban chép (lưu ở nhánh riêng hoặc kiểm tra phía người quản trị).
+
+Chống spam ở form: kiểm tra trùng (Đời thứ + Họ tên + Năm sinh), giới hạn thời gian chờ giữa 2 lần gửi (cooldown), ô kiểm tra phép tính đơn giản (math check) và gắn createdAt.
+
+1. Quy tắc bảo mật dán vào Firebase Realtime Database → Rules
+Vào Firebase Console → Realtime Database → Rules, dán đoạn này (phù hợp với nhánh giapha_toc_phan trong index.html của bạn):   
+index.html
+
+JSON
+
+Tree
+
+Mã
+
+{
+
+Copy path
+
+rules
+:
+{
+
+Copy path
+
+giapha_toc_phan
+:
+{
+
+Copy path
+.read
+:
+true
+
+Copy path
+
+$entryId
+:
+{ … }
+2 keys
+
+Copy path
+Ý nghĩa thực tế của rule trên:
+
+Bà con có link vẫn đọc và gửi phiếu mới bình thường.
+
+Bot/người lạ không ghi đè lên phiếu đã có (!data.exists()), không xóa hàng loạt qua REST API, và không đẩy rác sai kiểu dữ liệu (generation phải là số 1–50, fullName 2–120 ký tự).
+
+Khi cần sửa hoặc xóa phiếu sai, bạn làm trực tiếp trên bảng Realtime Database (hoặc nâng cấp sang Firebase Authentication cho tài khoản ban chép).
+
+2. Đoạn mã JS chống spam & chống ghi đè để dán vào index.html
+Bạn thay thế các hàm collectForm, saveEntry, deleteEntry và thêm phần kiểm tra chống spam/trùng ngay trong thẻ <script> của index.html:   
+index.html
+
+JavaScript
+  // --- CẤU HÌNH CHỐNG SPAM & CHỐNG GHI ĐÈ ---
+  const ANTI_SPAM_COOLDOWN_MS = 30000; // 30 giây mới được gửi phiếu tiếp theo
+  const LAST_SUBMIT_KEY = "giapha_last_submit_ts";
+  let captchaAnswer = 0;
+
+  function generateCaptcha() {
+    const a = Math.floor(Math.random() * 8) + 2;
+    const b = Math.floor(Math.random() * 8) + 1;
+    captchaAnswer = a + b;
+    const lbl = document.getElementById("captchaLabel");
+    if (lbl) lbl.textContent = `Xác nhận chống spam: ${a} + ${b} = ?`;
+    const inp = document.getElementById("captchaInput");
+    if (inp) inp.value = "";
+  }
+
+  function normalizeText(s) {
+    return String(s || "")
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function isDuplicateEntry(record, editingId) {
+    const keyNew = [
+      record.generation,
+      normalizeText(record.fullName),
+      normalizeText(record.birthDate)
+    ].join("|");
+
+    return entries.some(e => {
+      if (editingId && e.id === editingId) return false;
+      const keyOld = [
+        e.generation,
+        normalizeText(e.fullName),
+        normalizeText(e.birthDate)
+      ].join("|");
+      return keyNew === keyOld && normalizeText(record.fullName) !== "";
+    });
+  }
+
+  async function saveEntry() {
+    const record = collectForm();
+    if (!record) return;
+
+    const editId = document.getElementById("editId").value;
+
+    // 1. Chống ghi đè bản ghi đã tồn tại khi dùng Rule !data.exists()
+    if (editId && getFirebaseBaseUrl()) {
+      alert("Chế độ chống ghi đè đang bật: không thể sửa trực tiếp bản ghi cũ từ trang công khai. Vui lòng gửi phiếu đính chính hoặc báo Ban liên lạc.");
+      return;
+    }
+
+    // 2. Kiểm tra phép tính chống spam
+    const captchaInp = document.getElementById("captchaInput");
+    if (captchaInp && Number(captchaInp.value.trim()) !== captchaAnswer) {
+      alert("Câu trả lời xác nhận chống spam chưa đúng.");
+      generateCaptcha();
+      return;
+    }
+
+    // 3. Giới hạn tần suất gửi (cooldown)
+    const lastTs = Number(localStorage.getItem(LAST_SUBMIT_KEY) || 0);
+    const now = Date.now();
+    if (now - lastTs < ANTI_SPAM_COOLDOWN_MS) {
+      const waitSec = Math.ceil((ANTI_SPAM_COOLDOWN_MS - (now - lastTs)) / 1000);
+      alert(`Vui lòng đợi ${waitSec} giây trước khi gửi phiếu tiếp theo.`);
+      return;
+    }
+
+    // 4. Cảnh báo trùng (Đời + Họ tên + Ngày sinh)
+    if (isDuplicateEntry(record, editId)) {
+      const ok = confirm(
+        `Đã có phiếu tương tự (Đời ${record.generation} - ${record.fullName}). Bạn vẫn muốn gửi thêm phiếu mới?`
+      );
+      if (!ok) return;
+    }
+
+    // Gắn mốc tạo an toàn (không ghi đè createdAt cũ nếu có)
+    const existing = entries.find(e => e.id === record.id);
+    record.createdAt = (existing && existing.createdAt) || new Date().toISOString();
+    record.updatedAt = new Date().toISOString();
+
+    const fbUrl = getFirebaseBaseUrl();
+    if (fbUrl) {
+      try {
+        // Dùng POST để Firebase tự sinh key duy nhất, tránh va chạm tên ID
+        const res = await fetch(`${fbUrl}/giapha_toc_phan.json`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(record)
+        });
+        if (!res.ok) throw new Error("Bị từ chối bởi Firebase Rules hoặc lỗi mạng");
+
+        // Đồng bộ lại id theo key Firebase vừa tạo (nếu cần đối chiếu)
+        const created = await res.json();
+        if (created && created.name) {
+          await fetch(`${fbUrl}/giapha_toc_phan/${created.name}/id.json`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(created.name)
+          }).catch(() => {});
+        }
+
+        localStorage.setItem(LAST_SUBMIT_KEY, String(Date.now()));
+        await loadEntries();
+        showToast("Đã gửi phiếu trực tuyến thành công!");
+      } catch (err) {
+        alert("Không thể lưu lên Firebase: " + err.message);
+        return;
+      }
+    } else {
+      const idx = entries.findIndex(e => e.id === record.id);
+      if (idx >= 0) entries[idx] = record;
+      else entries.push(record);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+      localStorage.setItem(LAST_SUBMIT_KEY, String(Date.now()));
+      updateStatusUI();
+      showToast("Đã lưu tạm vào trình duyệt!");
+    }
+
+    resetForm();
+    generateCaptcha();
+  }
+
+  async function deleteEntry(id) {
+    if (getFirebaseBaseUrl()) {
+      alert("Chế độ chống xóa nhầm đang bật. Vui lòng xóa bản ghi trong Firebase Console nếu cần.");
+      return;
+    }
+    if (!confirm("Bạn có chắc muốn xóa phiếu tạm này?")) return;
+    entries = entries.filter(e => e.id !== id);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+    updateStatusUI();
+    renderList();
+    showToast("Đã xóa phiếu tạm.");
+  }
+(Lưu ý nhỏ: nếu bạn giữ rule newData.child('id').val() === $entryId, hãy dùng PUT với record.id đã tạo ngẫu nhiên kèm id trùng khớp thay vì POST rồi PUT đè trường id, để không vi phạm .write: "!data.exists()" ở bước thứ hai.)
+
+3. Ô nhập xác nhận chống spam gắn ngay trên form
+Đặt ngay phía trên nút Lưu Phiếu Gia Phả trong formTab:   
+index.html
+
+HTML
+<div style="margin-top:14px;max-width:340px;">
+  <label id="captchaLabel" for="captchaInput">Xác nhận chống spam</label>
+  <input type="number" id="captchaInput" placeholder="Nhập kết quả phép tính" />
+</div>
+Và gọi generateCaptcha(); ngay sau resetForm(); ở cuối <script>.   
+index.html
+
+Nếu muốn dòng họ chỉ đọc công khai nhưng người nhập phải qua bước duyệt (an toàn nhất cho gia phả lâu dài), ta có thể chuyển nhánh ghi sang giapha_cho_duyet rồi bạn duyệt chuyển sang giapha_toc_phan — bạn có muốn thêm luồng "Chờ duyệt" này không?
+
+Bạn xem giúp
+
+Lỗi đang báo ở dấu chấm đỏ dòng 7 là do bạn dán đoạn quy tắc mới nối tiếp bên dưới đoạn quy tắc cũ (từ dòng 1 đến dòng 6) thay vì thay thế hoàn toàn, khiến nội dung có 2 khối JSON riêng biệt.   
+image_757934.jpg
+
+Bạn xử lý rất nhanh như sau:
+
+Nhấn vào khung soạn thảo Rules, bấm Ctrl + A rồi Delete để xóa trắng toàn bộ.   
+image_757934.jpg
+
+Dán duy nhất đoạn này vào:
+
+JSON
+
+Tree
+
+Mã
+
+{
+
+Copy path
+
+rules
+:
+{
+
+Copy path
+
+giapha_toc_phan
+:
+{
+
+Copy path
+.read
+:
+true
+
+Copy path
+
+$entryId
+:
+{ … }
+2 keys
+
+Copy path
+Sau khi thấy không còn dấu chấm đỏ báo lỗi nữa, bấm nút trắng Publish ở thanh màu xanh phía trên để lưu lại.
+
+
+image_757934.jpg
+Sau khi dán đoạn mã thay thế trên Firebase thì không lưu được
+
+Lỗi “Không thể lưu lên Firebase (Lỗi kết nối Firebase). Kiểm tra lại URL hoặc Rules.” xảy ra vì file index.html hiện tại chưa gửi trường createdAt (mà quy tắc mới trên Firebase bắt buộc newData.hasChildren(['id', 'generation', 'fullName', 'createdAt'])), đồng thời chưa bấm Publish hoặc dán nhầm/chưa cập nhật Rules trên Firebase.   
+image_757934.jpg
++ 1
+
+Ngoài ra, theo LMDX syntax protocol và hướng dẫn của hệ thống, lưu ý: ở lượt này chỉ dùng <ElicitationsGroup> (vì <FollowUp> bị cấm khi dùng <ElicitationsGroup>).
+
+Cách khắc phục nhanh nhất (chọn 1 trong 2 hướng)
+1
+Kiểm tra & Publish lại Rules trên Firebase
+1 phút
+Mở tab GiaPha-tocphan - Realtime Database → Rules, đảm bảo không còn chấm đỏ báo lỗi, và nút Publish đã chuyển sang trạng thái đã lưu (không còn unpublished changes).
+Verification: Tải lại trang Rules và thấy đúng khối giapha_toc_phan mà không có cảnh báo cú pháp.
+
+2
+Bổ sung createdAt vào dữ liệu gửi đi trong index.html
+2 phút
+Trong index.html trên GitHub, mở hàm saveEntry() và thêm createdAt: new Date().toISOString() vào object record trước khi gọi fetch(... PUT ...), rồi Commit changes.
+Verification: Mở lecongminh-duclinh.github.io/GiaPha_Toc_Phan/, nhấn Ctrl + F5 và lưu thử 1 phiếu mới mà không hiện hộp thoại lỗi.
+
+3
+Kiểm tra nhánh dữ liệu trên tab Data của Firebase
+1 phút
+Vào Realtime Database → Data, xem bản ghi mới có nằm đúng dưới giapha_toc_phan/<id> và có đủ id, generation, fullName, createdAt hay không.
+Verification: Tab Danh Sách Theo Đời trên web hiển thị đúng bản ghi vừa lưu sau khi tải lại trang.
+
+Phương án dự phòng (nếu cần lưu ngay trước khi sửa code)
+Tạm nới .validate trong Firebase Rules (chỉ giữ hasChildren(['id', 'generation', 'fullName']) và .write: "!data.exists() && newData.exists()") rồi Publish, sau đó cập nhật index.html để đồng bộ đúng schema chống spam.
+
+Nếu bạn muốn giữ chống spam chặt hơn mà vẫn cho bà con sửa nhầm, nên chuyển sang nhánh chờ duyệt hoặc chụp thêm ảnh Rules + Console (F12) để đối chiếu chính xác dòng bị từ chối.
+
+Rules trên Firebase đã được Publish sạch sẽ, không còn báo lỗi cú pháp. Vì vậy, nguyên nhân khiến trang github.io vẫn báo lỗi khi lưu nằm ở phía file index.html — cụ thể là:   
+image_71ebee.jpg
+
+Thiếu createdAt trong bản ghi gửi đi (trong khi Rules đang bắt buộc newData.hasChildren(['id', 'generation', 'fullName', 'createdAt'])).   
+index.html
++ 1
+
+Cách gửi dữ liệu (PUT vs POST): nếu bạn đang dùng PUT lên /giapha_toc_phan/<id>.json mà record.id không khớp chính xác $entryId, hoặc dùng POST rồi PUT đè trường id, Rules sẽ từ chối.   
+index.html
++ 1
+
+Cách xử lý nhanh
+Cách 1 (khuyên dùng — giữ chống spam & chống ghi đè): Cập nhật saveEntry() trong index.html trên GitHub để:
+
+Luôn gắn createdAt: new Date().toISOString() cho bản ghi mới.
+
+Gửi bằng PUT đúng vào ${fbUrl}/giapha_toc_phan/${record.id}.json với id bên trong đúng bằng record.id.
+
+Nếu đang bấm Sửa bản ghi cũ (nút editId có giá trị), chặn ghi đè trực tiếp trên bản công khai và hướng dẫn gửi phiếu đính chính.
+
+Cách 2 (lưu thử ngay trong 30 giây): Tạm bỏ createdAt khỏi .validate trên Firebase Rules (chỉ giữ hasChildren(['id', 'generation', 'fullName']) và .write: "!data.exists() && newData.exists()") rồi bấm Publish, sau đó mới sửa lại code cho đồng bộ.   
+index.html
++ 1
+
+Bạn muốn tôi dán lại đúng khối saveEntry() (hoặc bản Rules tạm khớp với bản index.html hiện tại) để bạn cập nhật?
+
+Có
+
+Dưới đây là khối saveEntry() (đã khớp với Firebase Rules hiện tại của bạn: bắt buộc id, generation, fullName, createdAt, khớp $entryId, chặn ghi đè bản ghi cũ, kèm chống spam cơ bản) để bạn thay thế trực tiếp trong index.html trên GitHub.
+
+JavaScript
+  // --- CHỐNG SPAM & CHỐNG GHI ĐÈ (KHỚP FIREBASE RULES) ---
+  const ANTI_SPAM_COOLDOWN_MS = 30000; // 30 giây mới gửi tiếp
+  const LAST_SUBMIT_KEY = "giapha_last_submit_ts";
+  let captchaAnswer = 0;
+
+  function generateCaptcha() {
+    const a = Math.floor(Math.random() * 8) + 2;
+    const b = Math.floor(Math.random() * 8) + 1;
+    captchaAnswer = a + b;
+    const lbl = document.getElementById("captchaLabel");
+    if (lbl) lbl.textContent = `Xác nhận chống spam: ${a} + ${b} = ?`;
+    const inp = document.getElementById("captchaInput");
+    if (inp) inp.value = "";
+  }
+
+  function normalizeText(s) {
+    return String(s || "")
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function isDuplicateEntry(record, editingId) {
+    const keyNew = [
+      record.generation,
+      normalizeText(record.fullName),
+      normalizeText(record.birthDate)
+    ].join("|");
+
+    return entries.some(e => {
+      if (editingId && e.id === editingId) return false;
+      const keyOld = [
+        e.generation,
+        normalizeText(e.fullName),
+        normalizeText(e.birthDate)
+      ].join("|");
+      return keyNew === keyOld && normalizeText(record.fullName) !== "";
+    });
+  }
+
+  async function saveEntry() {
+    const record = collectForm();
+    if (!record) return;
+
+    const editId = document.getElementById("editId").value;
+    const fbUrl = getFirebaseBaseUrl();
+
+    // 1. Chặn ghi đè bản ghi đã tồn tại khi dùng Rule !data.exists()
+    if (editId && fbUrl) {
+      alert("Chế độ chống ghi đè đang bật: không thể sửa trực tiếp bản ghi cũ. Vui lòng gửi phiếu mới hoặc báo Ban liên lạc.");
+      return;
+    }
+
+    // 2. Kiểm tra phép tính chống spam (nếu có ô captchaInput trên form)
+    const captchaInp = document.getElementById("captchaInput");
+    if (captchaInp && Number(captchaInp.value.trim()) !== captchaAnswer) {
+      alert("Câu trả lời xác nhận chống spam chưa đúng.");
+      generateCaptcha();
+      return;
+    }
+
+    // 3. Giới hạn tần suất gửi
+    const lastTs = Number(localStorage.getItem(LAST_SUBMIT_KEY) || 0);
+    const now = Date.now();
+    if (now - lastTs < ANTI_SPAM_COOLDOWN_MS) {
+      const waitSec = Math.ceil((ANTI_SPAM_COOLDOWN_MS - (now - lastTs)) / 1000);
+      alert(`Vui lòng đợi ${waitSec} giây trước khi gửi phiếu tiếp theo.`);
+      return;
+    }
+
+    // 4. Cảnh báo trùng (Đời + Họ tên + Ngày sinh)
+    if (isDuplicateEntry(record, editId)) {
+      const ok = confirm(
+        `Đã có phiếu tương tự (Đời ${record.generation} - ${record.fullName}). Bạn vẫn muốn gửi thêm phiếu mới?`
+      );
+      if (!ok) return;
+    }
+
+    // Bảo đảm luôn có id khớp $entryId và createdAt đúng chuẩn Rules
+    const safeId = "gp_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
+    record.id = safeId;
+    record.createdAt = new Date().toISOString();
+    record.updatedAt = record.createdAt;
+
+    if (fbUrl) {
+      try {
+        const res = await fetch(`${fbUrl}/giapha_toc_phan/${record.id}.json`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(record)
+        });
+        if (!res.ok) {
+          const errText = await res.text().catch(() => "");
+          throw new Error(`Bị từ chối (${res.status}) ${errText}`);
+        }
+
+        localStorage.setItem(LAST_SUBMIT_KEY, String(Date.now()));
+        await loadEntries();
+        showToast("Đã lưu phiếu trực tuyến thành công!");
+      } catch (err) {
+        alert("Không thể lưu lên Firebase: " + err.message);
+        return;
+      }
+    } else {
+      const idx = entries.findIndex(e => e.id === editId);
+      if (idx >= 0) {
+        record.id = editId;
+        entries[idx] = record;
+      } else {
+        entries.push(record);
+      }
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+      localStorage.setItem(LAST_SUBMIT_KEY, String(Date.now()));
+      updateStatusUI();
+      showToast("Đã lưu tạm vào trình duyệt!");
+    }
+
+    resetForm();
+    generateCaptcha();
+  }
+2 điểm nhỏ cần nhớ khi dán
+Nếu form của bạn chưa có ô captchaInput, hãy thêm đoạn HTML sau ngay trên nút Lưu Phiếu Gia Phả:
+
+HTML
+<div style="margin-top:14px;max-width:340px;">
+  <label id="captchaLabel" for="captchaInput">Xác nhận chống spam</label>
+  <input type="number" id="captchaInput" placeholder="Nhập kết quả phép tính" />
+</div>
+Ở cuối <script>, gọi thêm generateCaptcha(); ngay sau resetForm();.
+
+Sau khi Commit changes trên GitHub, mở trang github.io và nhấn Ctrl + F5 để xóa cache cũ rồi lưu thử 1 phiếu.
+
+Thực sự tôi không biết dán đoạn mã bạn vừa gửi vào đâu trong tệp index.html trên github, bạn có thể chỉ cụ thể
+
+Trong tệp index.html trên GitHub, bạn chỉ cần sửa 3 vị trí (dùng Ctrl + F trong trình chỉnh sửa của GitHub để tìm cho nhanh).   
+index.html
+
+Vị trí 1: Thêm ô phép tính chống spam (trong phần HTML)
+Nhấn Ctrl + F, tìm dòng:
+
+Plaintext
+<div class="actions">
+(đúng cụm nằm ngay phía trên nút Lưu Phiếu Gia Phả).   
+index.html
+
+Dán đoạn này ngay phía trên <div class="actions">:
+
+HTML
+<div style="margin-top:14px;max-width:340px;">
+  <label id="captchaLabel" for="captchaInput">Xác nhận chống spam</label>
+  <input type="number" id="captchaInput" placeholder="Nhập kết quả phép tính" />
+</div>
+Vị trí 2: Thay hàm saveEntry() (trong phần <script>)
+Nhấn Ctrl + F, tìm:
+
+Plaintext
+async function saveEntry()
+Bôi đen từ async function saveEntry() { cho đến hết dấu } đóng của hàm đó (ngay trước dòng function resetForm() {).   
+index.html
+
+Dán thay thế bằng đoạn mã chống spam & chống ghi đè ở lượt trước (bắt đầu từ // --- CHỐNG SPAM & CHỐNG GHI ĐÈ... đến hết saveEntry()).
+
+Vị trí 3: Kích hoạt phép tính khi mở trang (cuối <script>)
+Kéo xuống gần cuối tệp, tìm cụm:
+
+JavaScript
+// Khởi tạo
+document.getElementById("fbUrl").value = getFirebaseBaseUrl();
+resetForm();
+loadEntries();
+```[cite: 3]
+Thêm generateCaptcha(); ngay sau resetForm();:
+
+JavaScript
+// Khởi tạo
+document.getElementById("fbUrl").value = getFirebaseBaseUrl();
+resetForm();
+generateCaptcha();
+loadEntries();
+```[cite: 3]
+
+Cuối cùng bấm Commit changes, đợi GitHub Pages cập nhật rồi mở trang và nhấn Ctrl + F5 để kiểm tra. Nếu bạn muốn chắc chắn không nhầm dấu ngoặc, hãy dán 10–15 dòng quanh async function saveEntry() lên đây tôi khoanh đúng điểm cắt cho.
+
+Không thể thêm con
+
+Lỗi không bấm được + Thêm con (và đồng thời ô Xác nhận chống spam cũng không hiện phép tính a + b = ?) là do JavaScript trong index.html bị dừng giữa chừng do lỗi cú pháp khi bạn dán chỉnh sửa ở bước trước. Khi có 1 lỗi JS trên trang, mọi sự kiện onclick sau đó (như addChildField()) đều không chạy.   
+index.html
++ 1
+
+Cách kiểm tra nhanh nhất (10 giây)
+Trên trang lecongminh-duclinh.github.io/GiaPha_Toc_Phan/, nhấn F12 (hoặc chuột phải → Inspect), chọn tab Console.   
+image_715697.png
+
+Dòng đỏ đầu tiên chính là chỗ bị sai (thường là SyntaxError: Unexpected token hoặc Unexpected end of input do thừa/thiếu dấu } hoặc dấu ").
+
+Cách sửa trực tiếp trên GitHub
+Mở file index.html trên repo GiaPha_Toc_Phan → bấm biểu tượng bút chì (Edit this file).
+
+Kiểm tra lại đúng 3 vị trí đã sửa gần nhất:
+
+Vị trí 1 (HTML): <label id="captchaLabel" ...> nằm ngay trên <div class="actions">.   
+index.html
++ 1
+
+Vị trí 2 (JS): toàn bộ khối từ // --- CHỐNG SPAM & CHỐNG GHI ĐÈ... đến hết saveEntry() phải đóng đủ ngoặc { ... } và không còn sót dòng saveEntry() cũ nào bên dưới.
+
+Vị trí 3 (cuối <script>): có đủ resetForm();, generateCaptcha();, loadEntries(); và đóng thẻ </script>.   
+index.html
+
+Bấm Commit changes, quay lại trang và nhấn Ctrl + F5.
+
+Lưu ý nhỏ: trước khi bấm Làm mới phiếu, bạn nhớ sao lưu tạm thông tin đang điền ở màn hình (Đời 10 – Phan Thị Phạm Diễm) để không bị mất công nhập lại.   
+image_715697.png
+
+Nếu bạn mở F12 → Console thấy dòng đỏ nào, chụp hoặc dán lên đây tôi chỉ đúng dòng cần xóa/sửa cho bạn.
+
+Đúng như dự đoán: dòng lỗi đỏ đầu tiên Uncaught SyntaxError: Unexpected token 'function' đã làm trình duyệt dừng đọc khối <script> giữa chừng, nên các hàm phía sau (như addChildField khi bấm + Thêm con) chưa kịp được tạo và sinh ra lỗi thứ hai.   
+image_6777bd.jpg
+
+Nguyên nhân thường gặp nhất
+Khi bạn dán/thay thế saveEntry() trong index.html trên GitHub, thường xảy ra 1 trong 2 lỗi:
+
+Thừa hoặc thiếu dấu } ở cuối hàm saveEntry() (hoặc hàm ngay trước nó), khiến từ khóa function tiếp theo (ví dụ function resetForm()) bị coi là sai cú pháp.
+
+Dán sót một phần hàm cũ nằm chen giữa khối mới.
+
+Cách sửa nhanh nhất trên GitHub
+Vào repo GiaPha_Toc_Phan trên GitHub → mở index.html → bấm biểu tượng bút chì (Edit this file).
+
+Nhấn Ctrl + F, tìm function resetForm() và xem 10–15 dòng ngay phía trên nó (đoạn kết thúc của saveEntry()).
+
+Kiểm tra xem có dấu } dư thừa nào nằm ngay trước function resetForm() không.
+
+Kiểm tra ở đầu khối chống spam xem có dòng nào bị cắt cụt trước async function saveEntry() không.
+
+Nếu bạn muốn đồng bộ trực tuyến luôn (ảnh đang báo Lưu tạm trên trình duyệt), kiểm tra lại dòng const DEFAULT_FIREBASE_URL = "..."; đã dán đúng URL Realtime Database chưa.   
+index.html
++ 1
+
+Bấm Commit changes, quay lại trang và nhấn Ctrl + F5 (hoặc Ctrl + Shift + R).
+
+Nếu bạn copy dán lên đây đoạn từ async function saveEntry() đến hết function resetForm() (hoặc chụp màn hình đoạn đó), tôi chỉ đúng chỗ cần xóa/sửa cho bạn ngay.
+
+Bạn sửa ngay trên tệp tôi gửi kèm giúp tôi
+
+Tôi đã sửa lại toàn bộ tệp của bạn và xuất ra index.html (UTF-8 sạch, không còn lỗi dấu ?): 
+
+Biểu tượng HTML
+index
+ HTML 
+Các lỗi đã xử lý trong tệp mới
+Khôi phục đầy đủ tiếng Việt có dấu (tiêu đề, nhãn biểu mẫu, thông báo, chân trang) thay cho bản bị vỡ mã ký tự.
+
+Bổ sung lại toàn bộ thân hàm saveEntry() bị cắt cụt (gồm xác nhận phép tính chống spam, giới hạn 30 giây/lần gửi, cảnh báo trùng, gắn createdAt và gửi PUT khớp $entryId lên Firebase Realtime Database).
+
+Sửa các chỗ kiểm tra giới tính "N?" thành "Nữ" để khối thông tin con gái đã có chồng hiển thị đúng.
+
+Chuẩn hóa DEFAULT_FIREBASE_URL về dạng không có dấu / thừa ở cuối ([https://giapha-tocphan-default-rtdb.asia-southeast1.firebasedatabase.app](https://giapha-tocphan-default-rtdb.asia-southeast1.firebasedatabase.app)) và giữ chế độ chặn sửa/xóa trực tiếp bản ghi cũ trên trang công khai.
+
+
+index.txt
+Cách cập nhật lên GitHub Pages
+Tải tệp index.html về máy.
+
+Vào kho GiaPha_Toc_Phan trên GitHub → mở index.html cũ → chọn Delete file (hoặc dùng Add file → Upload files để ghi đè/thay thế đúng tên index.html) rồi Commit changes.
+
+Mở trang lecongminh-duclinh.github.io/GiaPha_Toc_Phan/, nhấn Ctrl + F5, kiểm tra nút + Thêm con, phép tính chống spam và lưu thử 1 phiếu.
+
+
+
+
+
+
+
+Gemini là một AI và có thể mắc sai sót.
+
+Repairing the corrupted html encoding
 <!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -299,7 +1106,7 @@
   <div class="tabs">
     <button class="tab-btn active" onclick="switchTab('formTab', this)">📝 Nhập Phiếu Gia Phả</button>
     <button class="tab-btn" onclick="switchTab('listTab', this)">📜 Danh Sách Theo Đời</button>
-    <button class="tab-btn" onclick="switchTab('configTab', this)">⚙️ Kết Nối Trực Tuyến & Sao Lưu</button>
+    <button class="tab-btn" onclick="switchTab('configTab', this)">⚙️ Kết Nối Trực Tuyến &amp; Sao Lưu</button>
   </div>
 
   <!-- TAB 1: FORM NHẬP LIỆU -->
@@ -361,10 +1168,10 @@
     <div id="childrenContainer"></div>
 
     <button type="button" class="btn btn-outline" onclick="addChildField()">+ Thêm con</button>
-<div style="margin-top:14px;max-width:340px;">
-  <label id="captchaLabel" for="captchaInput">Xác nhận chống spam</label>
-  <input type="number" id="captchaInput" placeholder="Nhập kết quả phép tính" />
-</div>
+    <div style="margin-top:14px;max-width:340px;">
+      <label id="captchaLabel" for="captchaInput">Xác nhận chống spam</label>
+      <input type="number" id="captchaInput" placeholder="Nhập kết quả phép tính" />
+    </div>
     <div class="actions">
       <button type="button" class="btn btn-primary" onclick="saveEntry()">💾 Lưu Phiếu Gia Phả</button>
       <button type="button" class="btn btn-outline" onclick="resetForm()">Làm mới phiếu</button>
@@ -406,7 +1213,7 @@
       </div>
     </div>
     <div class="actions">
-      <button class="btn btn-primary" onclick="saveFirebaseUrl()">Lưu & Kết nối</button>
+      <button class="btn btn-primary" onclick="saveFirebaseUrl()">Lưu &amp; Kết nối</button>
       <button class="btn btn-outline" onclick="clearFirebaseUrl()">Ngắt kết nối (về lưu tạm)</button>
     </div>
 
@@ -418,8 +1225,7 @@
 <div id="toast" class="toast"></div>
 
 <script>
-  // Dán link Firebase Realtime Database của bạn vào giữa dấu ngoặc kép để mọi người mở link là tự kết nối:
-  const DEFAULT_FIREBASE_URL = "https://giapha-tocphan-default-rtdb.asia-southeast1.firebasedatabase.app/";
+  const DEFAULT_FIREBASE_URL = "https://giapha-tocphan-default-rtdb.asia-southeast1.firebasedatabase.app";
 
   const STORAGE_KEY = "giapha_toc_phan_entries_v1";
   const FB_URL_KEY = "giapha_toc_phan_fb_url";
@@ -470,8 +1276,8 @@
     div.className = "child-box";
     div.dataset.idx = idx;
 
-    const gender = data.gender || "Nam";
-    const married = data.married ? true : false;
+    const gender = data.gender === "Nữ" ? "Nữ" : "Nam";
+    const married = Boolean(data.married);
 
     div.innerHTML = `
       <div class="child-header">
@@ -556,12 +1362,12 @@
   function collectForm() {
     const generation = parseInt(document.getElementById("generation").value, 10);
     const fullName = document.getElementById("fullName").value.trim();
-    if (!generation || generation < 1) {
-      alert("Vui lòng nhập ĐỜI THỨ hợp lệ.");
+    if (!generation || generation < 1 || generation > 50) {
+      alert("Vui lòng nhập ĐỜI THỨ hợp lệ (từ 1 đến 50).");
       return null;
     }
-    if (!fullName) {
-      alert("Vui lòng nhập Họ và Tên.");
+    if (fullName.length < 2) {
+      alert("Vui lòng nhập Họ và Tên (ít nhất 2 ký tự).");
       return null;
     }
 
@@ -604,7 +1410,7 @@
   }
 
   // --- CHỐNG SPAM & CHỐNG GHI ĐÈ (KHỚP FIREBASE RULES) ---
-  const ANTI_SPAM_COOLDOWN_MS = 30000; // 30 giây mới gửi tiếp
+  const ANTI_SPAM_COOLDOWN_MS = 30000;
   const LAST_SUBMIT_KEY = "giapha_last_submit_ts";
   let captchaAnswer = 0;
 
@@ -622,7 +1428,7 @@
     return String(s || "")
       .toLowerCase()
       .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/[̀-ͯ]/g, "")
       .replace(/\s+/g, " ")
       .trim();
   }
@@ -645,7 +1451,82 @@
     });
   }
 
-  async function saveEntry()
+  async function saveEntry() {
+    const record = collectForm();
+    if (!record) return;
+
+    const editId = document.getElementById("editId").value;
+    const fbUrl = getFirebaseBaseUrl();
+
+    if (editId && fbUrl) {
+      alert("Chế độ chống ghi đè đang bật: không thể sửa trực tiếp bản ghi cũ. Vui lòng gửi phiếu mới hoặc báo Ban liên lạc.");
+      return;
+    }
+
+    const captchaInp = document.getElementById("captchaInput");
+    if (captchaInp && Number(captchaInp.value.trim()) !== captchaAnswer) {
+      alert("Câu trả lời xác nhận chống spam chưa đúng.");
+      generateCaptcha();
+      return;
+    }
+
+    const lastTs = Number(localStorage.getItem(LAST_SUBMIT_KEY) || 0);
+    const now = Date.now();
+    if (now - lastTs < ANTI_SPAM_COOLDOWN_MS) {
+      const waitSec = Math.ceil((ANTI_SPAM_COOLDOWN_MS - (now - lastTs)) / 1000);
+      alert(`Vui lòng đợi ${waitSec} giây trước khi gửi phiếu tiếp theo.`);
+      return;
+    }
+
+    if (isDuplicateEntry(record, editId)) {
+      const ok = confirm(
+        `Đã có phiếu tương tự (Đời ${record.generation} - ${record.fullName}). Bạn vẫn muốn gửi thêm phiếu mới?`
+      );
+      if (!ok) return;
+    }
+
+    const safeId = "gp_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
+    record.id = safeId;
+    record.createdAt = new Date().toISOString();
+    record.updatedAt = record.createdAt;
+
+    if (fbUrl) {
+      try {
+        const res = await fetch(`${fbUrl}/giapha_toc_phan/${record.id}.json`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(record)
+        });
+        if (!res.ok) {
+          const errText = await res.text().catch(() => "");
+          throw new Error(`Bị từ chối (${res.status}) ${errText}`);
+        }
+
+        localStorage.setItem(LAST_SUBMIT_KEY, String(Date.now()));
+        await loadEntries();
+        showToast("Đã lưu phiếu trực tuyến thành công!");
+      } catch (err) {
+        alert("Không thể lưu lên Firebase: " + err.message);
+        return;
+      }
+    } else {
+      const idx = entries.findIndex(e => e.id === editId);
+      if (idx >= 0) {
+        record.id = editId;
+        entries[idx] = record;
+      } else {
+        entries.push(record);
+      }
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+      localStorage.setItem(LAST_SUBMIT_KEY, String(Date.now()));
+      updateStatusUI();
+      showToast("Đã lưu tạm vào trình duyệt!");
+    }
+
+    resetForm();
+    generateCaptcha();
+  }
+
   function resetForm() {
     document.getElementById("editId").value = "";
     document.getElementById("formHeading").textContent = "Phiếu Điền Gia Phả Tộc Phan";
@@ -687,24 +1568,16 @@
   }
 
   async function deleteEntry(id) {
-    if (!confirm("Bạn có chắc muốn xóa phiếu gia phả này?")) return;
-    const fbUrl = getFirebaseBaseUrl();
-    if (fbUrl) {
-      try {
-        const res = await fetch(`${fbUrl}/giapha_toc_phan/${id}.json`, { method: "DELETE" });
-        if (!res.ok) throw new Error("Lỗi xóa trên Firebase");
-        await loadEntries();
-        showToast("Đã xóa trên Firebase.");
-      } catch (err) {
-        alert("Không thể xóa: " + err.message);
-      }
-    } else {
-      entries = entries.filter(e => e.id !== id);
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
-      updateStatusUI();
-      renderList();
-      showToast("Đã xóa phiếu.");
+    if (getFirebaseBaseUrl()) {
+      alert("Chế độ chống xóa nhầm đang bật. Vui lòng xóa bản ghi trong Firebase Console nếu cần.");
+      return;
     }
+    if (!confirm("Bạn có chắc muốn xóa phiếu tạm này?")) return;
+    entries = entries.filter(e => e.id !== id);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+    updateStatusUI();
+    renderList();
+    showToast("Đã xóa phiếu tạm.");
   }
 
   async function loadEntries() {
@@ -869,6 +1742,7 @@
       if (fbUrl) {
         for (const item of data) {
           if (!item.id) item.id = "gp_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7);
+          if (!item.createdAt) item.createdAt = new Date().toISOString();
           await fetch(`${fbUrl}/giapha_toc_phan/${item.id}.json`, {
             method: "PUT",
             headers: { "Content-Type": "application/json" },
@@ -890,7 +1764,7 @@
   }
 
   function saveFirebaseUrl() {
-    const val = document.getElementById("fbUrl").value.trim().replace(/\/+$/, "");
+    const val = document.getElementById("fbUrl").value.trim().replace(/\/+/g, "/").replace(/\/+$/, "");
     if (!val) return alert("Vui lòng nhập URL Firebase Realtime Database.");
     localStorage.setItem(FB_URL_KEY, val);
     loadEntries();
@@ -904,14 +1778,16 @@
     showToast("Đã chuyển về lưu tạm trên trình duyệt.");
   }
 
-// Khởi tạo
-document.getElementById("fbUrl").value = getFirebaseBaseUrl();
-resetForm();
-generateCaptcha();
-loadEntries();
+  // Khởi tạo
+  document.getElementById("fbUrl").value = getFirebaseBaseUrl();
+  resetForm();
+  generateCaptcha();
+  loadEntries();
 </script>
-  <footer style="text-align: center; margin-top: 40px; padding: 20px 0; border-top: 1px solid #e2e8f0; color: #718096; font-size: 0.9em;">
-    © Thiết kế bởi <strong>Lê Công Minh</strong> | Bản thử nghiệm 2027
+<footer style="text-align: center; margin-top: 40px; padding: 20px 0; border-top: 1px solid #e2e8f0; color: #718096; font-size: 0.9em;">
+  © Thiết kế bởi <strong>Lê Công Minh</strong> | Bản thử nghiệm 2027
 </footer>
 </body>
 </html>
+index.html
+Đang hiển thị index.html.
